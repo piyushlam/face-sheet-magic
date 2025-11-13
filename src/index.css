@@ -1,0 +1,156 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ================= Design System ================= */
+@layer base {
+  :root {
+    /* Core Colors */
+    --background: 210 40% 98%;
+    --foreground: 215 25% 27%;
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 27%;
+    --primary: 200 100% 45%;
+    --primary-foreground: 0 0% 100%;
+    --accent: 180 100% 45%;
+    --accent-foreground: 0 0% 100%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+    --border: 215 20% 85%;
+    --radius: 0.5rem;
+
+    /* Academic Theme */
+    --academic-blue: 210 100% 45%;
+    --academic-teal: 180 100% 40%;
+    --success-green: 142 76% 36%;
+    --warning-amber: 43 96% 56%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary)) 40%, hsl(var(--accent)));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary)) 20%, hsl(var(--accent)) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(var(--card)) 0%, hsl(var(--muted)/0.3) 100%);
+
+    /* Shadows */
+    --shadow-elevated: 0 10px 40px -15px hsl(var(--primary)/0.3);
+    --shadow-soft: 0 4px 20px -8px hsl(var(--foreground)/0.1);
+  }
+
+  /* Dark Mode */
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+  }
+
+  /* Global Elements */
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  * {
+    @apply border-border;
+  }
+}
+
+/* ================= Components ================= */
+@layer components {
+  /* Cards */
+  .gradient-card {
+    background: var(--gradient-card);
+    box-shadow: var(--shadow-soft);
+    border: 1px solid hsl(var(--border)/0.5);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    border-radius: var(--radius);
+  }
+
+  .gradient-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-elevated);
+    border-color: hsl(var(--primary)/0.3);
+  }
+
+  /* Hero */
+  .gradient-hero {
+    background: var(--gradient-hero);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .gradient-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 50%, hsl(var(--primary)/0.3) 0%, transparent 60%);
+    animation: pulse-glow 4s ease-in-out infinite;
+  }
+
+  /* Hover Lift */
+  .hover-lift {
+    transition: all 0.3s ease;
+  }
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-elevated);
+  }
+
+  /* Glass Morphism */
+  .glass-morphism {
+    background: linear-gradient(145deg, hsl(var(--background)/0.8) 0%, hsl(var(--muted)/0.4) 100%);
+    backdrop-filter: blur(20px);
+    border: 1px solid hsl(var(--border)/0.3);
+    border-radius: var(--radius);
+  }
+
+  /* Pulse Glow Animation */
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 20px hsl(var(--primary)/0.2); }
+    50% { box-shadow: 0 0 40px hsl(var(--primary)/0.4); }
+  }
+
+  /* Sparkles for Detected Faces */
+  .sparkle {
+    position: absolute;
+    background: hsl(var(--primary)/0.6);
+    border-radius: 50%;
+    width: 4px;
+    height: 4px;
+    animation: sparkle-float 2s infinite ease-in-out;
+  }
+
+  @keyframes sparkle-float {
+    0% { transform: translateY(0) scale(1); opacity: 0.8; }
+    50% { transform: translateY(-8px) scale(1.2); opacity: 1; }
+    100% { transform: translateY(0) scale(1); opacity: 0.8; }
+  }
+
+  /* Face Detection Overlay */
+  .face-detection-overlay {
+    position: absolute;
+    border: 3px solid hsl(var(--primary));
+    border-radius: 8px;
+    background: hsl(var(--primary)/0.1);
+    backdrop-filter: blur(4px);
+    animation: fade-in-scale 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transition: all 0.2s ease;
+  }
+  .face-detection-overlay:hover {
+    border-color: hsl(var(--accent));
+    background: hsl(var(--accent)/0.15);
+    transform: scale(1.05);
+  }
+
+  @keyframes fade-in-scale {
+    0% { transform: scale(0.9); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+}
